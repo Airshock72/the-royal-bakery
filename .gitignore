@@ -25,3 +25,4 @@ dist-ssr
 # Local working notes (CLAUDE.md, README.md, CREDITS.md and other generated docs) stay on this machine
 *.md
 .claude
+!README.md
