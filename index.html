@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f0c0a" />
+    <link rel="icon" type="image/svg+xml" href="/the-royal-bakery/favicon.svg" />
+    <link rel="apple-touch-icon" href="/the-royal-bakery/apple-touch-icon.png" />
+    <link rel="manifest" href="/the-royal-bakery/site.webmanifest" />
+
+    <!-- Runs before the first paint, so the page never flashes in the wrong theme. Keep in sync with src/core/theme. -->
+    <script>
+      (function () {
+        var theme = null
+        try { theme = localStorage.getItem('royal-bakery-theme') } catch (error) { /* Storage can be blocked. */ }
+        // Dark, like the bakery's black and gold boxes, until the visitor picks light.
+        if (theme !== 'dark' && theme !== 'light') theme = 'dark'
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0f0c0a' : '#f6f0e6'
+      })()
+    </script>
+
+    <!-- Georgian defaults for crawlers that do not run JavaScript. build/seo.ts writes them per page at build time, src/hooks/useSeo.ts updates them in the browser. -->
+    <title>The Royal Bakery | საცხობი და საკონდიტრო გლდანში, თბილისი</title>
+    <meta name="description" content="როიალ ბეიქერი გლდანში — სახლური დესერტები, ტორტები, კრუასანები ნატურალურ კარაქზე, ხაჭაპური და პური უმაღლესი ხარისხის ინგრედიენტებით. შეუკვეთეთ Wolt-ით ან გვესტუმრეთ." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Royal Bakery" />
+    <meta property="og:title" content="The Royal Bakery | საცხობი და საკონდიტრო გლდანში, თბილისი" />
+    <meta property="og:description" content="როიალ ბეიქერი გლდანში — სახლური დესერტები, ტორტები, კრუასანები ნატურალურ კარაქზე, ხაჭაპური და პური უმაღლესი ხარისხის ინგრედიენტებით. შეუკვეთეთ Wolt-ით ან გვესტუმრეთ." />
+    <meta property="og:image" content="https://airshock72.github.io/the-royal-bakery/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ka_GE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Royal Bakery | საცხობი და საკონდიტრო გლდანში, თბილისი" />
+    <meta name="twitter:description" content="როიალ ბეიქერი გლდანში — სახლური დესერტები, ტორტები, კრუასანები ნატურალურ კარაქზე, ხაჭაპური და პური უმაღლესი ხარისხის ინგრედიენტებით. შეუკვეთეთ Wolt-ით ან გვესტუმრეთ." />
+    <meta name="twitter:image" content="https://airshock72.github.io/the-royal-bakery/images/og-image.jpg" />
+    <script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@graph":[{"@type":"Bakery","@id":"https://airshock72.github.io/the-royal-bakery/#bakery","name":"The Royal Bakery","alternateName":["როიალ ბეიქერი","Royal Bakery"],"legalName":"LLC Samepo Satskhobi Royal Bakery","description":"როიალ ბეიქერი გლდანში — სახლური დესერტები, ტორტები, კრუასანები ნატურალურ კარაქზე, ხაჭაპური და პური უმაღლესი ხარისხის ინგრედიენტებით. შეუკვეთეთ Wolt-ით ან გვესტუმრეთ.","url":"https://airshock72.github.io/the-royal-bakery/","image":"https://airshock72.github.io/the-royal-bakery/images/og-image.jpg","logo":"https://airshock72.github.io/the-royal-bakery/icon-512.png","telephone":"+995595858594","priceRange":"₾","currenciesAccepted":"GEL","servesCuisine":["Georgian","Bakery","Desserts"],"address":{"@type":"PostalAddress","streetAddress":"Kerchi Street 28","addressLocality":"Tbilisi","addressRegion":"Gldani","postalCode":"0167","addressCountry":"GE"},"geo":{"@type":"GeoCoordinates","latitude":41.7961635,"longitude":44.8298849},"hasMap":"https://www.google.com/maps/place/The+Royal+Bakery/@41.796124,44.829835,17z/data=!4m6!3m5!1s0x40446d7cea9ca843:0xb4c2ed759c3b5d9e!8m2!3d41.7961635!4d44.8298849!16s%2Fg%2F11v0tn87hr","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"09:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"22:00"}],"hasMenu":{"@id":"https://airshock72.github.io/the-royal-bakery/#menu"},"potentialAction":{"@type":"OrderAction","target":"https://wolt.com/ka/geo/tbilisi/venue/royalbakery"},"sameAs":["https://www.instagram.com/theroyalbakerytrb/","https://www.facebook.com/TheRoyalBakeryTRB","https://wolt.com/en/geo/tbilisi/venue/royalbakery","https://glovoapp.com/en/ge/tbilisi/stores/royal-bakery-tbilisi"]},{"@type":"WebSite","@id":"https://airshock72.github.io/the-royal-bakery/#website","name":"The Royal Bakery","url":"https://airshock72.github.io/the-royal-bakery/","inLanguage":["ka","en"]}]}</script>
+    <script type="module" crossorigin src="/the-royal-bakery/assets/index-CprirseG.js"></script>
+    <link rel="modulepreload" crossorigin href="/the-royal-bakery/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/the-royal-bakery/assets/vendor-react-BvuAs5nX.js">
+    <link rel="modulepreload" crossorigin href="/the-royal-bakery/assets/vendor-gsap-D9ttWDM5.js">
+    <link rel="modulepreload" crossorigin href="/the-royal-bakery/assets/vendor-BHMODFIZ.js">
+    <link rel="stylesheet" crossorigin href="/the-royal-bakery/assets/index-DyY1N3I_.css">
+    <link rel="canonical" href="https://airshock72.github.io/the-royal-bakery/" />
+    <link rel="alternate" hreflang="ka" href="https://airshock72.github.io/the-royal-bakery/" />
+    <link rel="alternate" hreflang="en" href="https://airshock72.github.io/the-royal-bakery/en" />
+    <link rel="alternate" hreflang="x-default" href="https://airshock72.github.io/the-royal-bakery/" />
+    <meta property="og:url" content="https://airshock72.github.io/the-royal-bakery/" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
