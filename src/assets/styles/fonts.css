@@ -1,0 +1,9 @@
+/*
+  Fraunces and Inter have no Georgian glyphs, so the Noto Georgian families cover that script in both stacks:
+  serif for headings, sans for text. Files are split by unicode-range: the browser downloads only the scripts a page uses.
+*/
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/noto-serif-georgian/index.css";
+@import "@fontsource-variable/noto-sans-georgian/index.css";

@@ -1,0 +1,14 @@
+@layer components {
+  /* Two copies of the same row side by side: moving by one copy's width loops without a seam. */
+  .marquee {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+}

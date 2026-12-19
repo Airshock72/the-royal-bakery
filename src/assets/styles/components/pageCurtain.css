@@ -1,0 +1,41 @@
+@layer components {
+  /* Covers the page until the first animation frame, so it starts in the closed position. */
+  .page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow: hidden;
+  }
+
+  .page-curtain-back,
+  .page-curtain-front {
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-curtain-back {
+    background: var(--gradient-gold);
+  }
+
+  .page-curtain-front {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(60% 50% at 50% 45%, rgba(255, 190, 90, 0.12) 0%, transparent 70%),
+      #0f0c0a;
+    color: #fff1d2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-curtain {
+      display: none;
+    }
+  }
+}
+
+/* The new theme opens as a circle from the toggle. useTheme animates it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

@@ -1,0 +1,57 @@
+@layer components {
+  .mobile-menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    background: var(--gradient-page), var(--color-background);
+    color: var(--color-ink);
+    opacity: 0;
+    clip-path: circle(0% at calc(100% - 44px) 50px);
+    transition:
+      opacity 0.3s ease,
+      clip-path 0.7s var(--ease-premium),
+      overlay 0.7s allow-discrete,
+      display 0.7s allow-discrete;
+
+    &[open] {
+      opacity: 1;
+      clip-path: circle(150% at calc(100% - 44px) 50px);
+    }
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        clip-path: circle(0% at calc(100% - 44px) 50px);
+      }
+    }
+
+    &::backdrop {
+      background: transparent;
+    }
+  }
+
+  /* Links follow the panel one by one. The delay is set on each item. */
+  .mobile-menu-item {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.4s ease,
+      translate 0.6s var(--ease-premium);
+  }
+
+  .mobile-menu[open] .mobile-menu-item {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+
+  html:has(.mobile-menu[open]) {
+    overflow: hidden;
+  }
+}

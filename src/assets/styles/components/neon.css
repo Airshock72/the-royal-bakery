@@ -1,0 +1,78 @@
+@layer components {
+  /* Warm gold neon. Used sparingly: one word in a heading, the sign in the hero, the crown in the curtain. */
+  .neon-text,
+  .neon-text .split-part {
+    color: var(--neon-text);
+    text-shadow: var(--neon-glow);
+  }
+
+  .neon-stroke {
+    stroke: var(--neon);
+    filter: drop-shadow(0 0 2px var(--neon)) drop-shadow(0 0 8px color-mix(in srgb, var(--neon) 70%, transparent));
+  }
+
+  /* A sign is always dark, whatever the theme, so its neon always glows. */
+  .neon-sign {
+    --neon: #ffcf7a;
+    --neon-text: #fff1d2;
+    --neon-glow: 0 0 4px rgba(255, 225, 163, 0.9), 0 0 14px rgba(255, 190, 90, 0.7), 0 0 34px rgba(255, 170, 60, 0.42), 0 0 70px rgba(255, 150, 40, 0.22);
+    position: relative;
+    border: 1px solid rgba(255, 207, 122, 0.18);
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 190, 90, 0.12) 0%, transparent 60%),
+      #120e0b;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    color: #fff1d2;
+  }
+
+  /* Neon tubes hum and catch for a moment when switched on. */
+  .neon-flicker {
+    animation: neon-flicker 5.5s infinite steps(1, end);
+  }
+
+  .neon-pulse {
+    animation: neon-pulse 3.6s ease-in-out infinite;
+  }
+
+  .status-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-success);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      background: inherit;
+      opacity: 0.35;
+      animation: status-ping 2.2s var(--ease-premium) infinite;
+    }
+
+    &[data-closed='true'] {
+      background: var(--color-ink-muted);
+
+      &::after {
+        animation: none;
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@keyframes neon-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.55; }
+}
+
+@keyframes neon-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.82; }
+}
+
+@keyframes status-ping {
+  0% { scale: 0.6; opacity: 0.5; }
+  100% { scale: 2.2; opacity: 0; }
+}

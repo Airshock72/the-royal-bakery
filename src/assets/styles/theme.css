@@ -1,0 +1,248 @@
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  /* Brand: the gold and black of the crown-and-wheat logo on the bakery's cake boxes. */
+  --color-primary: #7a5a22;
+  --color-gold: #b8893b;
+  --color-gold-light: #f3d9a4;
+  --color-espresso: #0f0c0a;
+  --color-cream: #f7efe2;
+
+  /* Neutral */
+  --color-background: #f6f0e6;
+  --color-surface: #fffaf2;
+  --color-surface-soft: #efe6d8;
+  --color-heading: #1b1410;
+  --color-ink: #2e241d;
+  --color-ink-muted: #675a4f;
+  --color-line: #e4d8c6;
+  --color-success: #3f7d4e;
+
+  /* Typography */
+  --font-heading: 'Fraunces Variable', 'Noto Serif Georgian Variable', Georgia, serif;
+  --font-body: 'Inter Variable', 'Noto Sans Georgian Variable', system-ui, sans-serif;
+  --default-font-family: var(--font-body);
+
+  --text-display: clamp(3rem, 1.4rem + 6.4vw, 7.5rem);
+  --text-display--line-height: 0.98;
+  --text-hero: clamp(2.75rem, 1.5rem + 4.6vw, 5.75rem);
+  --text-hero--line-height: 1.02;
+  --text-section: clamp(2.125rem, 1.6rem + 2.2vw, 3.75rem);
+  --text-section--line-height: 1.08;
+  --text-card: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-card--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1.3;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 40px;
+
+  --shadow-soft: 0 8px 30px rgba(60, 40, 20, 0.06);
+  --shadow-card: 0 18px 50px rgba(60, 40, 20, 0.08);
+  --shadow-hover: 0 24px 60px rgba(60, 40, 20, 0.16);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+
+  --gradient-page:
+    radial-gradient(60vmax 45vmax at 100% 0%, #f1dfbf 0%, transparent 70%),
+    radial-gradient(50vmax 50vmax at -10% 55%, #efe2d2 0%, transparent 70%),
+    linear-gradient(180deg, #f8f3ea 0%, #f3ebdf 100%);
+  --gradient-gold: linear-gradient(120deg, #f3d9a4 0%, #d9b673 45%, #b48639 100%);
+  --gradient-title: linear-gradient(180deg, #1b1410 35%, #7a5a22 140%);
+  --gradient-section: linear-gradient(180deg, transparent 0%, rgba(217, 182, 115, 0.14) 50%, transparent 100%);
+  --gradient-footer: linear-gradient(170deg, #1a1411 0%, #0f0c0a 60%, #080605 100%);
+
+  /* Neon reads only against a dark ground: in the light theme it softens into a warm halo. */
+  --neon: #e9a93f;
+  --neon-text: #8a5f14;
+  --neon-glow: 0 0 18px rgba(233, 169, 63, 0.35), 0 0 42px rgba(233, 169, 63, 0.18);
+  --neon-ring: 0 0 0 1px rgba(184, 137, 59, 0.45), 0 0 26px rgba(233, 169, 63, 0.22);
+
+  --card-border: rgba(184, 137, 59, 0.16);
+  --glass: rgba(255, 250, 242, 0.74);
+  --button-ink: #1b1410;
+  --field: rgba(60, 40, 20, 0.05);
+  --field-hover: rgba(60, 40, 20, 0.09);
+  --field-border: rgba(60, 40, 20, 0.16);
+  --map-filter: grayscale(0.35) sepia(0.15);
+
+  --container-width: 1280px;
+  --container-padding: 20px;
+  --header-height: 68px;
+  /* The header floats: this is its height plus the gaps above and below it. */
+  --header-space: 96px;
+}
+
+/* Same tokens, so components need no dark styles of their own. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #e3c07e;
+  --color-gold: #d9b673;
+  --color-background: #0f0c0a;
+  --color-surface: #17120f;
+  --color-surface-soft: #201914;
+  --color-heading: #f7efe2;
+  --color-ink: #e2d6c5;
+  --color-ink-muted: #a99a89;
+  --color-line: rgba(217, 182, 115, 0.14);
+  --color-success: #8fd19e;
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  --gradient-page:
+    radial-gradient(55vmax 45vmax at 100% 0%, rgba(217, 182, 115, 0.11) 0%, transparent 70%),
+    radial-gradient(50vmax 50vmax at -10% 60%, rgba(150, 80, 35, 0.12) 0%, transparent 70%),
+    linear-gradient(180deg, #110d0b 0%, #0c0a08 100%);
+  --gradient-title: linear-gradient(180deg, #fbf3e4 30%, #d9b673 150%);
+  --gradient-section: linear-gradient(180deg, transparent 0%, rgba(217, 182, 115, 0.06) 50%, transparent 100%);
+
+  --neon: #ffcf7a;
+  --neon-text: #fff1d2;
+  --neon-glow: 0 0 4px rgba(255, 225, 163, 0.9), 0 0 14px rgba(255, 190, 90, 0.7), 0 0 34px rgba(255, 170, 60, 0.42), 0 0 70px rgba(255, 150, 40, 0.22);
+  --neon-ring: 0 0 0 1px rgba(255, 207, 122, 0.55), 0 0 22px rgba(255, 190, 90, 0.28), inset 0 0 18px rgba(255, 190, 90, 0.08);
+
+  --card-border: rgba(217, 182, 115, 0.12);
+  --glass: rgba(18, 14, 11, 0.72);
+  --field: rgba(217, 182, 115, 0.06);
+  --field-hover: rgba(217, 182, 115, 0.12);
+  --field-border: rgba(217, 182, 115, 0.22);
+  --map-filter: invert(0.92) hue-rotate(180deg) sepia(0.35) saturate(0.7) brightness(0.9);
+}
+
+/* Georgian words run longer and the letters sit taller, so large headings step down and open up. */
+:root:lang(ka) {
+  --text-display: clamp(2.5rem, 1.3rem + 4.6vw, 5.75rem);
+  --text-display--line-height: 1.12;
+  --text-hero: clamp(2.25rem, 1.3rem + 3.4vw, 4.5rem);
+  --text-hero--line-height: 1.16;
+  --text-section: clamp(1.875rem, 1.45rem + 1.6vw, 3rem);
+  --text-section--line-height: 1.22;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --container-padding: 40px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+@utility section-y {
+  padding-block: 80px;
+
+  @media (width >= 48rem) {
+    padding-block: 112px;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 144px;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-background);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A fixed layer instead of background-attachment: fixed, which iOS ignores. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--gradient-page);
+  }
+
+  body {
+    color: var(--color-ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    font-weight: 400;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  h1, h2 {
+    letter-spacing: -0.035em;
+  }
+
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  :is(h1, h2, h3):lang(ka) {
+    letter-spacing: -0.005em;
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: var(--header-space);
+  }
+
+  /* Sections have enough padding of their own to clear the floating header. */
+  section[id] {
+    scroll-margin-top: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-espresso);
+  }
+}
+
+/*
+  Uppercase turns Georgian into Mtavruli capitals, which read as shouting in small labels.
+  Unlayered, so it wins over the utility classes.
+*/
+:lang(ka) :is(.uppercase, .eyebrow, .badge) {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
