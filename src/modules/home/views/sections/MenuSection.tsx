@@ -1,7 +1,6 @@
 import { type KeyboardEvent, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRightIcon } from 'lucide-react'
 import { gsap } from 'gsap'
-import { Flip } from 'gsap/Flip'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import AppButton from 'src/core/components/Buttons/AppButton.tsx'
 import MenuRow from 'src/core/components/Menu/MenuRow.tsx'
@@ -19,7 +18,7 @@ const MenuSection = () => {
   const listRef = useRef<HTMLUListElement>(null)
   const thumbRef = useRef<HTMLSpanElement>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
-  const flipState = useRef<Flip.FlipState | null>(null)
+  const isFirstRender = useRef(true)
 
   const category = menu.find(({ id }) => id === activeId) ?? menu[0]
   const shown = category.items.slice(0, PREVIEW_COUNT)
@@ -45,29 +44,36 @@ const MenuSection = () => {
     return () => { isActive = false }
   }, [activeId, locale])
 
-  // Rows that stay glide to their new place, new rows rise in. The height change moves every trigger below.
+  /*
+   * The new category's rows rise in one after another. Categories share no items, so there is nothing to morph:
+   * rows stay in the normal flow the whole time, and the list never collapses. The height change moves every trigger below.
+   */
   useLayoutEffect(() => {
-    const state = flipState.current
-    if (!state || !listRef.current) return
-    flipState.current = null
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+    const rows = listRef.current?.children
+    if (!rows || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ScrollTrigger.refresh()
+      return
+    }
 
-    Flip.from(state, {
-      targets: listRef.current.children,
-      duration: 0.6,
-      ease: 'power3.inOut',
-      stagger: 0.025,
-      absolute: true,
-      onEnter: rows => gsap.fromTo(rows, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out' }),
-      onLeave: rows => gsap.to(rows, { opacity: 0, duration: 0.25 }),
+    const tween = gsap.fromTo(rows, { opacity: 0, y: 18 }, {
+      opacity: 1,
+      y: 0,
+      duration: 0.55,
+      stagger: 0.04,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
       onComplete: () => ScrollTrigger.refresh()
     })
+    // A quick second click ends this one in its final state, so no row is left half-faded.
+    return () => { tween.progress(1).kill() }
   }, [activeId])
 
   const select = (id: string) => {
-    if (id === activeId) return
-    if (listRef.current) flipState.current = Flip.getState(listRef.current.children)
-    setActiveId(id)
+    if (id !== activeId) setActiveId(id)
   }
 
   // Arrow keys move between tabs, as the tabs pattern expects.
@@ -121,7 +127,7 @@ const MenuSection = () => {
           <p className='mb-4 text-button text-ink-muted'>{category.description[locale]}</p>
           <ul ref={listRef} className='relative grid gap-x-14 border-t border-line md:grid-cols-2'>
             {shown.map(item => (
-              <li key={item.slug} data-flip-id={item.slug} className='border-b border-line'>
+              <li key={item.slug} className='border-b border-line'>
                 <MenuRow item={item} />
               </li>
             ))}

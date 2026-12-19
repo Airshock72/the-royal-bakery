@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpIcon } from 'lucide-react'
+import { CakeSliceIcon } from 'lucide-react'
 import { gsap } from 'gsap'
 import useLocale from 'src/hooks/useLocale.ts'
 
-/** A neon ring that fills as the page is scrolled, around an arrow that hops on the way up. */
+/** A neon ring that fills as the page is scrolled, around a slice of cake that hops on the way up. */
 const BackToTop = () => {
   const { t } = useLocale()
   const [isShown, setIsShown] = useState(false)
   const ringRef = useRef<SVGCircleElement>(null)
-  const arrowRef = useRef<HTMLSpanElement>(null)
+  const iconRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const update = () => {
@@ -35,9 +35,8 @@ const BackToTop = () => {
 
     if (isReduced) return
     gsap.timeline()
-      .to(arrowRef.current, { y: -14, opacity: 0, duration: 0.25, ease: 'power2.in' })
-      .set(arrowRef.current, { y: 14 })
-      .to(arrowRef.current, { y: 0, opacity: 1, duration: 0.5, ease: 'back.out(2)' })
+      .to(iconRef.current, { y: -10, rotation: -12, scale: 1.1, duration: 0.22, ease: 'power2.out' })
+      .to(iconRef.current, { y: 0, rotation: 0, scale: 1, duration: 0.7, ease: 'bounce.out' })
   }
 
   return (
@@ -46,8 +45,8 @@ const BackToTop = () => {
         <circle cx='32' cy='32' r='29.500' className='back-to-top-track' />
         <circle ref={ringRef} cx='32' cy='32' r='29.500' pathLength='1' className='back-to-top-progress' />
       </svg>
-      <span ref={arrowRef} className='block'>
-        <ArrowUpIcon size={22} strokeWidth={1.8} />
+      <span ref={iconRef} className='block'>
+        <CakeSliceIcon size={24} strokeWidth={1.6} />
       </span>
     </button>
   )
